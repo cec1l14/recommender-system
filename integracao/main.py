@@ -1,6 +1,6 @@
 import sys
 import lista_compras as compras
-import my_solver as recomendacao
+import meu_solver as recomendacao
 
 def main():
     if len(sys.argv) < 3:
