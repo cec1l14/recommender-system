@@ -62,6 +62,17 @@ vector<vector<float>> cria_similaridade(
     return sim;
 }
 
+void exibe_similaridade_csr(
+    const vector<list<int>> &list_compras,
+    const vector<string> &vector_clientes,
+    int n_produtos,
+    int cliente
+) {
+    ListaCompras lista = configura_lista(list_compras, vector_clientes, n_produtos);
+
+    testarSimilaridadeCSR(&lista, cliente);
+}
+
 void compara_tempos(
     const vector<list<int>> &lista_compras,
     const vector<string> &vetor_clientes,
