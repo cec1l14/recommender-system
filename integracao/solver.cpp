@@ -7,7 +7,16 @@
 using namespace std;
 namespace py = pybind11;
 
-// transforma o vetor de string em um vetor de ponteiros pra fazer a funcao do c++ funcionar
+// transforma os vetores de string em vetores de ponteiros pra fazer as funcoes do c++ funcionarem
+
+void testar_lista_compras(ListaCompras &lista, vector<string> codigos) {
+    vector<char *> ponteiros;
+    for (string &codigo : codigos) {
+        ponteiros.push_back(&codigo[0]);
+    }
+    testarListaCompras(&lista, &ponteiros[0]);
+}
+
 void testar_recomendacao(ListaCompras &lista, int k, vector<string> codigos) {
     vector<char *> ponteiros;
     for (string &codigo : codigos) {
@@ -18,6 +27,9 @@ void testar_recomendacao(ListaCompras &lista, int k, vector<string> codigos) {
 
 PYBIND11_MODULE(sistema_recomendacao, modulo) {
     modulo.doc() = "Sistema de Recomendacao - integracao Python-C++";
+
+    modulo.def("testar_lista_compras", &testar_lista_compras,
+        "Exibe os produtos comprados para cada um dos 3 codigos de cliente.");
 
     modulo.def("testar_similaridade", &testarSimilaridade,
         "Mostra o cliente mais similar ao cliente de indice informado.");
