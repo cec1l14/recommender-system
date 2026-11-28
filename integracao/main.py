@@ -1,6 +1,6 @@
 import sys
 import lista_compras as compras
-import sistema_recomendacao as recomendacao
+import my_solver as recomendacao
 
 def main():
     if len(sys.argv) < 3:
@@ -43,7 +43,7 @@ def main():
             sys.exit(1)
 
     if opcao == 1:
-        compras.testar_lista_compras(lista, sys.argv[2:5])
+        recomendacao.testar_lista_compras(lista, sys.argv[2:5])
 
     elif opcao == 2:
         recomendacao.testar_similaridade(lista, int(sys.argv[2]))
