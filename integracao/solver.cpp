@@ -25,7 +25,7 @@ void testar_recomendacao(ListaCompras &lista, int k, vector<string> codigos) {
     testarRecomendacao(&lista, k, &ponteiros[0]);
 }
 
-PYBIND11_MODULE(sistema_recomendacao, modulo) {
+PYBIND11_MODULE(meu_solver, modulo) {
     modulo.doc() = "Sistema de Recomendacao - integracao Python-C++";
 
     modulo.def("testar_lista_compras", &testar_lista_compras,
