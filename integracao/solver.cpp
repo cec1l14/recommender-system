@@ -8,7 +8,7 @@ using namespace std;
 namespace py = pybind11;
 
 ListaCompras configura_lista(
-    const vector<list<int>> &lista_compras,
+    const vector<list<int>> &list_compras,
     const vector<string> &vector_clientes,
     const map<string, int> &map_clientes,
     int n_produtos
@@ -28,6 +28,8 @@ ListaCompras configura_lista(
     return lista;
 }
 
+// tem q converter os malloc pra vector pra conseguir usar direito
+
 vector<vector<float>> ponteiro_pra_vetor(float **matriz, int n) {
     vector<vector<float>> vetor(n, vector<float>(n));
     for (int i = 0; i < n; i++) {
@@ -37,6 +39,19 @@ vector<vector<float>> ponteiro_pra_vetor(float **matriz, int n) {
     }
     return vetor;
 }
+
+float **vetor_para_ponteiro(const vector<vector<float>> &vetor, int n) {
+    float *matriz = (float **) malloc(n * sizeof(float *));
+    for (int i = 0; i < n; i++) {
+        matriz[i] = (float *) malloc(n * sizeof(float));
+        for (int j = 0; j < n; j++) {
+            matriz[i][j] = (float)vetor[i][j];
+        }
+    }
+    return matriz;
+}
+
+
 
 vector<vector<float>> cria_similaridade(
     const vector<list<int>> &list_compras,
