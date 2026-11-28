@@ -7,7 +7,7 @@
 using namespace std;
 namespace py = pybind11;
 
-ListaCompras ajeita_lista(
+ListaCompras configura_lista(
     const vector<list<int>> &lista_compras,
     const vector<string> &vector_clientes,
     const map<string, int> &map_clientes,
@@ -28,12 +28,46 @@ ListaCompras ajeita_lista(
     return lista;
 }
 
+vector<vector<float>> ponteiro_pra_vetor(float **matriz, int n) {
+    vector<vector<float>> vetor(n, vector<float>(n));
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            vetor[i][j] = matriz[i][j];
+        }
+    }
+    return vetor;
+}
+
+vector<vector<float>> cria_similaridade(
+    const vector<list<int>> &list_compras,
+    const vector<string> &vector_clientes,
+    int n_produtos,
+    int algoritmo
+) {
+    ListaCompras lista = configura_lista(list_compras, vector_clientes, n_produtos);
+    int clientes = (int)lista.vectorClientes.size();
+
+    int alg;
+    if (algoritmo == 0) {
+        alg = ALGORITMO_PADRAO;
+    } else {
+        alg = ALGORITMO_ADAPTADO;
+    }
+
+    float **similaridade = dizSimilaridadeEficiente(&lista, alg);
+
+    vector<vector<float>> sim = ponteiro_pra_vetor(similaridade, clientes);
+    liberdadeMatrizFloat(similaridade, clientes);
+
+    return sim;
+}
+
 void compara_tempos(
     const vector<list<int>> &lista_compras,
     const vector<string> &vetor_clientes,
     int n_produtos
 ) {
-    ListaCompras lista = ajeita_lista(list_compras, vetor_clientes, n_produtos);
+    ListaCompras lista = configura_lista(list_compras, vetor_clientes, n_produtos);
 
     testarEficiencia(&lista);
 }
@@ -43,7 +77,7 @@ void compara_tempos_csr(
     const vector<string> &vector_clientes,
     int n_produtos
 ) {
-    ListaCompras lista = ajeita_lista(list_compras, vetor_clientes, n_produtos);
+    ListaCompras lista = configura_lista(list_compras, vetor_clientes, n_produtos);
 
     testarEficienciaCSR(&lista);
     testarMemoriaCSR(&lista);
