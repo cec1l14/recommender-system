@@ -73,7 +73,7 @@ void exibe_similaridade_csr(
     testarSimilaridadeCSR(&lista, cliente);
 }
 
-void compara_tempos(
+void compara_tempo(
     const vector<list<int>> &lista_compras,
     const vector<string> &vetor_clientes,
     int n_produtos
@@ -83,7 +83,7 @@ void compara_tempos(
     testarEficiencia(&lista);
 }
 
-void compara_tempos_csr(
+void compara_tempo_csr(
     const vector<list<int>> &lista_compras,
     const vector<string> &vector_clientes,
     int n_produtos
@@ -92,4 +92,20 @@ void compara_tempos_csr(
 
     testarEficienciaCSR(&lista);
     testarMemoriaCSR(&lista);
+}
+
+PYBIND11_MODULE(sistema_recomendacao, modulo) {
+    modulo.doc() = "Sistema de Recomendacao - integracao Python-C++";
+    
+    modulo.def("cria_similaridade", &cria_similaridade,
+        "Constroi a matriz de similaridade (0 = algoritmo padrao, 1 = algoritmo adaptado) e retorna como lista de listas.");
+
+    modulo.def("exibe_similaridade_csr", &exibe_similaridade_csr,
+        "Constroi a similaridade em CSR e exibe o cliente mais parecido com o cliente enviado.");
+
+    modulo.def("compara_tempo", &compara_tempo,
+        "Compara tempo de execucao do algoritmo padrao com o adaptado.");
+
+    modulo.def("compara_tempo_csr", &compara_tempo_csr,
+        "Compara tempo (padrao, adaptado, CSR) e memoria (densa x CSR).");
 }
