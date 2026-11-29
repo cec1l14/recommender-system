@@ -25,10 +25,10 @@ def main():
         primeiro_arquivo = 3
 
     elif opcao == 3:
-        primeiro_arquivo = 6
+        primeiro_arquivo = 7
 
     elif opcao == 4:
-        primeiro_arquivo = 7
+        primeiro_arquivo = 2
 
     elif opcao == 5:
         primeiro_arquivo = 3
@@ -39,19 +39,19 @@ def main():
 
     lista = compras.ListaCompras()
     for arquivo in sys.argv[primeiro_arquivo:]:
-        if compras.leitura_csv(arquivo, lista) != 0:
+        if compras.leitura_CSV(arquivo, lista) != 0:
             sys.exit(1)
 
     listapy = compras.cria_dados_py(lista)
 
     if opcao == 1:
-        compras.testar_lista_compras(lista, sys.argv[2:5])
+        compras.testar_lista_compras(lista, sys.argv[2:5]) # única só em python. o resto tá puxando do solver
 
     elif opcao == 2:
         recomendacao.testar_similaridade(listapy, int(sys.argv[2]))
 
     elif opcao == 3:
-        recomendacao.testar_recomendacao(listapy, int(sys.argv[3]), sys.argv[3:6],int(sys.argv[2]))
+        recomendacao.testar_recomendacao(listapy, int(sys.argv[3]), sys.argv[4:7],int(sys.argv[2]))
 
     elif opcao == 4:
         recomendacao.testar_eficiencia(listapy)
