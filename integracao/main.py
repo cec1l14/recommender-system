@@ -39,7 +39,7 @@ def main():
 
     lista = compras.ListaCompras()
     for arquivo in sys.argv[primeiro_arquivo:]:
-        if compras.leitura_csv(f"../{arquivo}", lista) != 0:
+        if compras.leitura_csv(arquivo, lista) != 0:
             sys.exit(1)
 
     listapy = compras.cria_dados_py(lista)
