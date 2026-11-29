@@ -45,7 +45,7 @@ def main():
     listapy = compras.cria_dados_py(lista)
 
     if opcao == 1:
-        recomendacao.testar_lista_compras(listapy, sys.argv[2:5])
+        compras.testar_lista_compras(lista, sys.argv[2:5])
 
     elif opcao == 2:
         recomendacao.testar_similaridade(listapy, int(sys.argv[2]))
