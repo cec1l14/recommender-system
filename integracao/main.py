@@ -1,5 +1,5 @@
 import sys
-import lista_compras as compras
+import leitura_e_execucao as compras
 import meu_solver as recomendacao
 
 def main():
@@ -7,7 +7,7 @@ def main():
         print("Uso:")
         print(f"  python {sys.argv[0]} 1 <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]")
         print(f"  python {sys.argv[0]} 2 <indiceCliente> <arquivo1.csv> [arquivo2.csv ...]")
-        print(f"  python {sys.argv[0]} 3 <k> <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]")
+        print(f"  python {sys.argv[0]} 3 <modo> <k> <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]")
         print(f"  python {sys.argv[0]} 4 <arquivo1.csv> [arquivo2.csv ...]")
         print(f"  python {sys.argv[0]} 5 <indiceCliente> <arquivo1.csv> [arquivo2.csv ...]")
         sys.exit(1)
@@ -28,7 +28,7 @@ def main():
         primeiro_arquivo = 6
 
     elif opcao == 4:
-        primeiro_arquivo = 2
+        primeiro_arquivo = 7
 
     elif opcao == 5:
         primeiro_arquivo = 3
@@ -51,7 +51,7 @@ def main():
         recomendacao.testar_similaridade(listapy, int(sys.argv[2]))
 
     elif opcao == 3:
-        recomendacao.testar_recomendacao(listapy, int(sys.argv[2]), sys.argv[3:6])
+        recomendacao.testar_recomendacao(listapy, int(sys.argv[3]), sys.argv[3:6],int(sys.argv[2]))
 
     elif opcao == 4:
         recomendacao.testar_eficiencia(listapy)
