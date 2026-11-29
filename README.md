@@ -20,6 +20,10 @@ recommender-system/
 ├── docs/
 │   └── aula.md
 └── integracao/
+    ├── main.py
+    ├── leitura_e_execucao.py
+    ├── solver.cpp
+    └── setup.py
 ```
 
 ## Compilar
@@ -149,6 +153,56 @@ Matriz de compras CSR:   0.014 MB
 Reducao: 37.6 vezes
 ```
 
+## Integração Python-C++
+
+Na etapa final, a leitura dos dados e a Lista de Compras são feitas em Python, e a similaridade e a recomendação continuam em C++. A ligação entre as duas linguagens é feita com a biblioteca [pybind11](https://github.com/pybind/pybind11).
+
+| Arquivo | Função |
+|---|---|
+| `main.py` | lê os argumentos da linha de comando e escolhe a opção |
+| `leitura_e_execucao.py` | lê os CSV e monta a Lista de Compras em Python |
+| `solver.cpp` | liga o Python aos módulos de similaridade e recomendação em C++ |
+| `setup.py` | compila o `solver.cpp` junto com os arquivos de `src/` no módulo `meu_solver` |
+
+### Requisitos
+
+- Python 3 (64 bits)
+- Microsoft C++ Build Tools, com a opção *Desenvolvimento para desktop com C++*
+- Bibliotecas Python:
+
+```bash
+pip install pybind11 
+```
+
+### Compilar
+
+No **x64 Native Tools Command Prompt for VS**:
+
+```bash
+cd integracao
+python setup.py build_ext --inplace
+```
+
+Se tudo estiver certo, é criado o arquivo `meu_solver.cp311-win_amd64.pyd` (o número muda conforme a versão do Python).
+
+### Executar
+
+As opções são as mesmas do programa em C++, com `python main.py` no lugar de `.\a.exe`. Os arquivos ficam em `..\data`, porque o comando é executado de dentro de `integracao`:
+
+```bash
+python main.py 1 99CL9Y01 9O6OSM01 99KKM901 ..\data\dados_venda_cluster_1.csv
+python main.py 2 0 ..\data\dados_venda_cluster_1.csv
+python main.py 3 2 3 99EIP501 99PXGH01 99BVWE01 ..\data\dados_venda_cluster_1.csv
+python main.py 4 ..\data\dados_venda_cluster_1.csv
+python main.py 5 0 ..\data\dados_venda_cluster_1.csv
+```
+
+Os resultados são os mesmos do programa em C++. Por exemplo, a opção 2 mostra:
+
+```
+Cliente mais similar: 1, com similaridade = 0.667
+```
+
 ## Integrantes
 
 | | Nome | GitHub |
@@ -161,5 +215,7 @@ Reducao: 37.6 vezes
 CASAVELLA, Eduardo. Argumentos em linha de comando. **Linguagem C**, [S. l.], 30 maio 2012. Disponível em: https://linguagemc.com.br/argumentos-em-linha-de-comando/. Acesso em: 20 nov. 2026.
 
 **IMPLEMENTAÇÃO de um sistema de recomendação**. [S. l.: s. n.], [2026?]. Material didático da disciplina de Programação Estruturada, Universidade Federal da Paraíba. 28 p. Documento em PDF.
+
+JAKOB, Wenzel; RHINELANDER, Jason; MOLDOVAN, Dean. **pybind11**: seamless operability between C++11 and Python. 2017. Disponível em: https://github.com/pybind/pybind11. Acesso em: 29 nov. 2026.
 
 LABPIB. **Algoritmos e Estruturas de Dados - USP - matrizes esparsas**. [S. l.]: YouTube, [2011?]. Playlist de vídeos. Disponível em: https://www.youtube.com/playlist?list=PLDE07C44D7E8F091A. Acesso em: 20 nov. 2026.
