@@ -1,7 +1,5 @@
-from dataclasses import dataclass
 from pathlib import Path
-
-@dataclass
+import pandas as pd
 
 class ListaCompras:
     def __init__(self):
@@ -11,43 +9,52 @@ class ListaCompras:
         self.map_produtos = {}
         self.lista_compras = []
 
-def leitura_CSV(caminho_arquivo: str, lista: ListaCompras):
+def leitura_CSV(caminho_arquivo):
+
     caminho = Path(caminho_arquivo)
+
     if not caminho.exists():
         print("Erro ao abrir o arquivo")
-        return 1
+        return None
 
-    with caminho.open("r", encoding="utf-8") as f:
-        for numero_linha, linha in enumerate(f, start=1):
-            linha = linha.strip()
-            if not linha or numero_linha == 1:  
-                continue
+    df = pd.read_csv(caminho, dtype=str, on_bad_lines="skip")
 
-            partes = linha.split(",", 3)
-            if len(partes) != 4 or not partes[2].isdigit(): 
-                continue
+    clientes = df["COD_CLIENTE"].values
+    produtos = df["COD_PRODUTO"].values
+    nomes = df["NOME_PRODUTO"].values
 
-            cliente = partes[1]
-            produto = partes[2]
-            nome = partes[3]
+    lista = ListaCompras()
 
+    for i in range(len(df)):
+        cliente = clientes[i]
+        produto = produtos[i]
+        nome = nomes[i]
 
-            if cliente not in lista.map_clientes:
-                lista.map_clientes[cliente] = len(lista.vector_clientes)
-                lista.vector_clientes.append(cliente)
-                lista.lista_compras.append([])
+        if cliente not in lista.map_clientes:
+            lista.map_clientes[cliente] = len(lista.vector_clientes)
+            lista.vector_clientes.append(cliente)
+            lista.lista_compras.append([])
 
-            if produto not in lista.map_produtos:
-                lista.map_produtos[produto] = len(lista.vector_produtos)
-                lista.vector_produtos.append(nome)
+        if produto not in lista.map_produtos:
+            lista.map_produtos[produto] = len(lista.vector_produtos)
+            lista.vector_produtos.append(nome)
 
-            indice_cliente = lista.map_clientes[cliente]
-            indice_produto = lista.map_produtos[produto]
+        indice_cliente = lista.map_clientes[cliente]
+        indice_produto = lista.map_produtos[produto]
 
-            if indice_produto not in lista.lista_compras[indice_cliente]:  # mesma ideia da duplicata em listaCompras.cpp
-                lista.lista_compras[indice_cliente].append(indice_produto)
+        if indice_produto not in lista.lista_compras[indice_cliente]:
+            lista.lista_compras[indice_cliente].append(indice_produto)
 
-    return 0
+    return lista
+    
+
+def cria_dados_py(lista: ListaCompras):
+    return (
+        lista.lista_compras,
+        lista.vector_clientes,
+        lista.map_clientes,
+        lista.vector_produtos,
+    )
 
 def testar_lista_compras(lista: ListaCompras, codigos):
     for codigo in codigos:
