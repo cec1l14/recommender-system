@@ -9,13 +9,13 @@ class ListaCompras:
         self.map_produtos = {}
         self.lista_compras = []
 
-def leitura_CSV(caminho_arquivo):
+def leitura_CSV(caminho_arquivo, lista: ListaCompras):
 
     caminho = Path(caminho_arquivo)
 
     if not caminho.exists():
         print("Erro ao abrir o arquivo")
-        return None
+        return 1
 
     df = pd.read_csv(caminho, dtype=str, on_bad_lines="skip")
 
@@ -45,7 +45,7 @@ def leitura_CSV(caminho_arquivo):
         if indice_produto not in lista.lista_compras[indice_cliente]:
             lista.lista_compras[indice_cliente].append(indice_produto)
 
-    return lista
+    return 0
     
 
 def cria_dados_py(lista: ListaCompras):
