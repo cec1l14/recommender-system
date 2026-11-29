@@ -42,29 +42,31 @@ def main():
         if compras.leitura_csv(f"../{arquivo}", lista) != 0:
             sys.exit(1)
 
+    listapy = compras.cria_dados_py(lista)
+
     if opcao == 1:
-        recomendacao.testar_lista_compras(lista, sys.argv[2:5])
+        recomendacao.testar_lista_compras(listapy, sys.argv[2:5])
 
     elif opcao == 2:
-        recomendacao.testar_similaridade(lista, int(sys.argv[2]))
+        recomendacao.testar_similaridade(listapy, int(sys.argv[2]))
 
     elif opcao == 3:
-        recomendacao.testar_recomendacao(lista, int(sys.argv[2]), sys.argv[3:6])
+        recomendacao.testar_recomendacao(listapy, int(sys.argv[2]), sys.argv[3:6])
 
     elif opcao == 4:
-        recomendacao.testar_eficiencia(lista)
+        recomendacao.testar_eficiencia(listapy)
 
     elif opcao == 5:
         print("Cliente mais similar - comparação")
-        recomendacao.testar_similaridade_csr(lista, int(sys.argv[2]))
+        recomendacao.testar_similaridade_csr(listapy, int(sys.argv[2]))
         print()
 
         print("Tempo de execução - comparação")
-        recomendacao.testar_eficiencia_csr(lista)
+        recomendacao.testar_eficiencia_csr(listapy)
         print()
 
         print("Economia de memória - comparação")
-        recomendacao.testar_memoria_csr(lista)
+        recomendacao.testar_memoria_csr(listapy)
 
 
 if __name__ == "__main__":
