@@ -17,12 +17,12 @@ void testar_lista_compras(ListaCompras &lista, vector<string> codigos) {
     testarListaCompras(&lista, &ponteiros[0]);
 }
 
-void testar_recomendacao(ListaCompras &lista, int k, vector<string> codigos) {
+void testar_recomendacao(ListaCompras &lista, int k, vector<string> codigos, int modo) {
     vector<char *> ponteiros;
     for (string &codigo : codigos) {
         ponteiros.push_back(&codigo[0]);
     }
-    testarRecomendacao(&lista, k, &ponteiros[0]);
+    testarRecomendacao(&lista, k, &ponteiros[0], modo);
 }
 
 PYBIND11_MODULE(meu_solver, modulo) {
