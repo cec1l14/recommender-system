@@ -19,7 +19,7 @@ recommender-system/
 │   └── dados_venda_cluster_*.csv
 ├── docs/
 │   └── aula.md
-└── python/
+└── integracao/
 ```
 
 ## Compilar
@@ -35,7 +35,7 @@ g++ -std=c++11 -o a.exe src/*.cpp
 ```bash
 .\a.exe 1 <cod1> <cod2> <cod3> <arquivo.csv>        
 .\a.exe 2 <indice> <arquivo.csv>                   
-.\a.exe 3 <k> <cod1> <cod2> <cod3> <arquivo.csv>    
+.\a.exe 3 <modo> <k> <cod1> <cod2> <cod3> <arquivo.csv>
 .\a.exe 4 <arquivo.csv>
 .\a.exe 5 <indice> <arquivo.csv>                             
 ```
@@ -80,10 +80,20 @@ Cliente mais similar: 1, com similaridade = 0.667
 
 ### Recomendação
 
-Os 3 produtos mais bem recomendados para cada um de 3 clientes:
+Os 3 produtos mais bem recomendados para cada um de 3 clientes. O `<modo>` escolhe como a matriz de similaridade é construída:
+
+| Modo | Matriz de similaridade |
+|---|---|
+| `0` | densa, com o algoritmo padrão (usa a matriz transposta) |
+| `1` | densa, com o algoritmo adaptado (sem a matriz transposta) |
+| `2` | esparsa, no formato CSR |
+
+Os três modos dão as mesmas recomendações. O que muda é o tempo e a memória usados para montar a matriz.
 
 ```bash
-.\a.exe 3 3 99EIP501 99PXGH01 99BVWE01 data\dados_venda_cluster_1.csv
+.\a.exe 3 0 3 99EIP501 99PXGH01 99BVWE01 data\dados_venda_cluster_1.csv
+.\a.exe 3 1 3 99EIP501 99PXGH01 99BVWE01 data\dados_venda_cluster_1.csv
+.\a.exe 3 2 3 99EIP501 99PXGH01 99BVWE01 data\dados_venda_cluster_1.csv
 ```
 
 ```
