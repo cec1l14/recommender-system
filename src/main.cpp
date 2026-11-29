@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
         printf("Uso:\n");
         printf("  %s 1 <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);
         printf("  %s 2 <indiceCliente> <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);
-        printf("  %s 3 <k> <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);
+        printf("  %s 3 <modo> <k> <cod1> <cod2> <cod3> <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);  
         printf("  %s 4 <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);
         printf("  %s 5 <indiceCliente> <arquivo1.csv> [arquivo2.csv ...]\n", argv[0]);
         return 1;
@@ -33,7 +33,7 @@ int main(int argc, char *argv[]) {
     } else if (opcao == 2) {
         primeiroArquivo = 3;
     } else if (opcao == 3) {
-        primeiroArquivo = 6;
+        primeiroArquivo = 7;
     } else if (opcao == 4) {
         primeiroArquivo = 2;
     } else if (opcao == 5) {
@@ -60,7 +60,7 @@ int main(int argc, char *argv[]) {
     } else if (opcao == 2) {
         testarSimilaridade(&lista, atoi(argv[2]));
     } else if (opcao == 3) {
-        testarRecomendacao(&lista, atoi(argv[2]), &argv[3]);
+        testarRecomendacao(&lista, atoi(argv[3]), &argv[4], atoi(argv[2]));
     } else if (opcao == 4){
         testarEficiencia(&lista);
     } else if (opcao == 5){

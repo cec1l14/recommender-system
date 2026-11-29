@@ -102,8 +102,39 @@ void dizRank(Ranking *rank, float **matrizSimilaridade, int cliente, int *listaV
     // como é vetor auxiliar ja posso dar o free que fica blz
     free(listaComprados);
 }
+
+void dizRankCSR(Ranking *rank, CSR &matrizSimilaridade, int cliente, ListaCompras *lista) {
+    int produtos = lista->vectorProdutos.size();
     
+    int *listaComprados = (int *) malloc(produtos * sizeof(int));
     
+    for (int produto = 0; produto < produtos; produto++) {
+        listaComprados[produto] = 0;
+    }
+        
+    for (int produto : lista->listCompras[cliente]) {
+        listaComprados[produto] = 1;
+    }
+    
+    for (int i=matrizSimilaridade.row_ptr[cliente]; i<matrizSimilaridade.row_ptr[cliente + 1]; i++) {
+        int vizinho = matrizSimilaridade.col_index[i];
+        float similaridade = matrizSimilaridade.values[i];
+
+        if (vizinho == cliente) {
+            continue;
+        }
+
+        for (int produto : lista->listCompras[vizinho]) {
+            if (listaComprados[produto] == 0) {
+                rank[produto].rank *= similaridade;
+            }
+        }
+    }
+    
+    // como é vetor auxiliar ja posso dar o free que fica blz
+    free(listaComprados);
+}
+
 bool comparaRank(const Ranking &a, const Ranking &b) {
         
     if (a.rank != b.rank) {
@@ -176,25 +207,82 @@ vector<int> recomendaProdutos(float **matrizSimilaridade, int cliente, int k, Li
     return recomendados;
 }
 
-void testarRecomendacao(ListaCompras *lista, int k, char *codigos[]){
+vector<int> recomendaProdutosCSR(CSR &matrizSimilaridade, int cliente, int k, ListaCompras *lista){
+    vector<int> recomendados;
+
+    int clientes = lista->vectorClientes.size();
+    if (cliente < 0 || cliente >= clientes) {
+        return recomendados;
+    }
+
+    int numCandidatos = 0;
+
+    Ranking *rank = criaVetorRanqueamento(lista);
+    dizRankCSR(rank, matrizSimilaridade, cliente, lista);
+    Ranking *listaCandidatos = criaListaCandidatos(rank, &numCandidatos, lista);
+
+    int i;
+    for (i = 0; i < k && i < numCandidatos; i++) {
+        recomendados.push_back(listaCandidatos[i].produto);
+    }
+
+    free(rank);
+    free(listaCandidatos);
+
+    return recomendados;
+}
+
+void testarRecomendacao(ListaCompras *lista, int k, char *codigos[], int modo){
     int clientes = lista->vectorClientes.size();
     int produtos = lista->vectorProdutos.size();
 
-    int **matrizCompras = criaMatrizCompras(lista);
-    int **matrizTransposta = criaMatrizTransposta(matrizCompras, lista);
-    int **matrizInterseccao = criaInterseccao(matrizCompras, matrizTransposta, lista);
-    float **matrizSimilaridade = criaMatrizSimilaridade(matrizInterseccao, lista);
+    float **matrizSimilaridade = 0;  
+    CSR matrizSimilaridadeCSR;        
+
+    if (modo == RECOMENDACAO_PADRAO) {
+        int **matrizCompras = criaMatrizCompras(lista);
+        int **matrizTransposta = criaMatrizTransposta(matrizCompras, lista);
+        int **matrizInterseccao = criaInterseccao(matrizCompras, matrizTransposta, lista);
+        matrizSimilaridade = criaMatrizSimilaridade(matrizInterseccao, lista);
+
+        liberdadeMatriz(matrizCompras, clientes);
+        liberdadeMatriz(matrizTransposta, produtos);
+        liberdadeMatriz(matrizInterseccao, clientes);
+
+    }  else if (modo == RECOMENDACAO_ADAPTADA) {
+        int **matrizCompras = criaMatrizCompras(lista);
+        int **matrizInterseccao = criaInterseccaoEficiente(matrizCompras, lista);  // similar ao outro teste, mas n usa transposta
+        matrizSimilaridade = criaMatrizSimilaridade(matrizInterseccao, lista);
+
+        liberdadeMatriz(matrizCompras, clientes);
+        liberdadeMatriz(matrizInterseccao, clientes);
+        
+    } else {
+        int **matrizComprasDensa = criaMatrizDensa(lista);
+        CSR matrizCompras = criaComprasCSR(lista, matrizComprasDensa);
+        liberdadeMatrizCompras(matrizComprasDensa, lista);
+        CSR matrizInterseccao = criaInterseccaoCSR(matrizCompras);
+        matrizSimilaridadeCSR = criaSimilaridadeCSR(matrizCompras, matrizInterseccao);
+    }
 
     int i;
 
     for (i = 0; i < 3; i++) {
+        printf("\n");
         printf("Cliente %s:\n", codigos[i]);
+        printf("\n");
 
         if (lista->mapClientes.find(codigos[i]) == lista->mapClientes.end()) {
             printf("Cliente nao encontrado.\n");
         } else {
             int indice = lista->mapClientes[codigos[i]];
-            vector<int> recomendados = recomendaProdutos(matrizSimilaridade, indice, k, lista);
+            vector<int> recomendados;
+
+            if (modo == RECOMENDACAO_PADRAO || modo == RECOMENDACAO_ADAPTADA) {
+                recomendados = recomendaProdutos(matrizSimilaridade, indice, k, lista);
+            } else {
+                recomendados = recomendaProdutosCSR(matrizSimilaridadeCSR, indice, k, lista);
+            }
 
             if (recomendados.size() == 0) {
                 printf("Nenhum produto para recomendar.\n");
@@ -205,8 +293,7 @@ void testarRecomendacao(ListaCompras *lista, int k, char *codigos[]){
         }
     }
 
-    liberdadeMatriz(matrizCompras, clientes);
-    liberdadeMatriz(matrizTransposta, produtos);
-    liberdadeMatriz(matrizInterseccao, clientes);
-    liberdadeMatrizFloat(matrizSimilaridade, clientes);
+    if (modo == RECOMENDACAO_PADRAO || modo == RECOMENDACAO_ADAPTADA) {
+        liberdadeMatrizFloat(matrizSimilaridade, clientes);
+    }
 }
