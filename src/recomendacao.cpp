@@ -2,7 +2,7 @@
  * Implementação do módulo: recomendação
  * Autores: Cecília Candeia e Matheus Fernandes
  * Data de Criação: 14/11/2026
- * Última alteração: 15/11/2026
+ * Última alteração: 29/11/2026
  * Descrição Geral: contém funções para recomendação de produtos a partir da similaridade entre clientes, criação de listas de vizinhos, ranqueamento e recomendação de produtos. 
  ****/
 
