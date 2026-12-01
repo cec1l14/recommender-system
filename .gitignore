@@ -3,3 +3,4 @@
 integracao/build/
 integracao/*.pyd
 integracao/__pycache__/
+.venv/
