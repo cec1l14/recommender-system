@@ -11,10 +11,15 @@ recommender-system/
 ├── LICENSE
 ├── src/
 │   ├── main.cpp
-│   ├── listaCompras.cpp / listaCompras.h
-│   ├── similaridade.cpp / similaridade.h
-│   ├── similaridadeCsr.cpp / similaridadeCsr.h
-│   └── recomendacao.cpp / recomendacao.h
+│   ├── listaCompras.cpp
+│   ├── similaridade.cpp
+│   ├── similaridadeCsr.cpp
+│   └── recomendacao.cpp
+├── include/
+│   ├── listaCompras.h
+│   ├── similaridade.h
+│   ├── similaridadeCsr.h
+│   └── recomendacao.h
 ├── data/
 │   └── dados_venda_cluster_*.csv
 ├── docs/

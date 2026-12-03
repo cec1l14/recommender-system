@@ -8,7 +8,7 @@
 
 #include <stdio.h>
 #include <iostream>
-#include "listaCompras.h"
+#include "../include/listaCompras.h"
 using namespace std;
 
 int leituraCSV(char *arquivo, ListaCompras *lista){

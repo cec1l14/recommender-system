@@ -10,8 +10,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
-#include "listaCompras.h"  
-#include "similaridade.h" 
+#include "../include/listaCompras.h"
+#include "../include/similaridade.h"
 
 using namespace std;
 

@@ -9,9 +9,9 @@
 #include <iostream>
 #include <cstdio>
 #include <algorithm>
-#include "listaCompras.h"
-#include "similaridade.h"
-#include "recomendacao.h"
+#include "../include/listaCompras.h"
+#include "../include/similaridade.h"
+#include "../include/recomendacao.h"
 
 using namespace std;
 

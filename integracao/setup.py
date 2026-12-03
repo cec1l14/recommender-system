@@ -5,7 +5,7 @@ ext_modules = [
     Pybind11Extension(
         "meu_solver",
         ["solver.cpp", "../src/similaridade.cpp", "../src/recomendacao.cpp", "../src/similaridadeCsr.cpp"], 
-        include_dirs=["../src"],
+        include_dirs=["../include"],
         cxx_std=17,
     )
 ]

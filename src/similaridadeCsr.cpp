@@ -10,7 +10,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <ctime>
-#include "similaridadeCsr.h"
+#include "../include/similaridadeCsr.h"
 
 using namespace std;
 

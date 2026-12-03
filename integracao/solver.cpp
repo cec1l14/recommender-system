@@ -17,10 +17,10 @@
 #include <map>
 #include <ctime>
 
-#include "../src/listaCompras.h"
-#include "../src/similaridade.h"
-#include "../src/similaridadeCsr.h"
-#include "../src/recomendacao.h"
+#include "../include/listaCompras.h"
+#include "../include/similaridade.h"
+#include "../include/similaridadeCsr.h"
+#include "../include/recomendacao.h"
 
 using namespace std;
 namespace py = pybind11;

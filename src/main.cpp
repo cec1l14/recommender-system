@@ -8,10 +8,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "listaCompras.h"
-#include "similaridade.h"
-#include "similaridadeCsr.h"
-#include "recomendacao.h"
+#include "../include/listaCompras.h"
+#include "../include/similaridade.h"
+#include "../include/similaridadeCsr.h"
+#include "../include/recomendacao.h"
 using namespace std;
 
 int main(int argc, char *argv[]) {
